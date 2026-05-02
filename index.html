@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Kabeer – Video Editor Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --bg2: #0d1018;
+      --surface: #12151e;
+      --surface2: #181c28;
+      --neon: #00f0ff;
+      --neon2: #7b2fff;
+      --neon3: #ff3e6c;
+      --text: #e8eaf0;
+      --muted: #6b7394;
+      --border: rgba(0,240,255,0.12);
+      --glow: 0 0 24px rgba(0,240,255,0.25);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--neon2); border-radius: 99px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 5vw;
+      background: rgba(8,10,15,0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 3px; color: var(--neon); text-shadow: 0 0 18px var(--neon); text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.82rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--neon); }
+    .nav-hire { padding: 8px 22px; border: 1px solid var(--neon); border-radius: 4px; color: var(--neon); font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: background 0.2s, box-shadow 0.2s; }
+    .nav-hire:hover { background: rgba(0,240,255,0.08); box-shadow: var(--glow); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--neon); border-radius: 2px; display: block; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 5vw 80px; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,47,255,0.2) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 100%, rgba(0,240,255,0.12) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 60%, rgba(255,62,108,0.08) 0%, transparent 70%); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent); }
+    .hero-tag { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px; border: 1px solid var(--border); border-radius: 99px; background: rgba(0,240,255,0.05); font-size: 0.72rem; font-weight: 500; letter-spacing: 2px; color: var(--neon); text-transform: uppercase; margin-bottom: 24px; animation: fadeUp 0.7s ease both; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px var(--neon); animation: blink 1.8s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.2} }
+    h1.hero-name { position: relative; z-index: 1; font-family: var(--font-display); font-size: clamp(4rem, 12vw, 9rem); line-height: 0.92; letter-spacing: 4px; color: var(--text); animation: fadeUp 0.7s 0.1s ease both; }
+    h1.hero-name span { -webkit-text-stroke: 2px var(--neon); color: transparent; text-shadow: 0 0 40px rgba(0,240,255,0.3); }
+    .hero-role { position: relative; z-index: 1; font-size: clamp(0.82rem, 2vw, 1.05rem); font-weight: 300; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-top: 14px; animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-pills { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; animation: fadeUp 0.7s 0.3s ease both; }
+    .pill { padding: 6px 18px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; font-weight: 500; letter-spacing: 1px; color: var(--text); }
+    .pill.neon { border-color: var(--neon); color: var(--neon); background: rgba(0,240,255,0.06); }
+    .pill.purple { border-color: var(--neon2); color: var(--neon2); background: rgba(123,47,255,0.06); }
+    .pill.pink { border-color: var(--neon3); color: var(--neon3); background: rgba(255,62,108,0.06); }
+    .hero-cta { position: relative; z-index: 1; margin-top: 44px; animation: fadeUp 0.7s 0.4s ease both; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 38px; background: linear-gradient(135deg, var(--neon2), var(--neon)); border-radius: 6px; font-size: 0.88rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: #fff; box-shadow: 0 0 30px rgba(123,47,255,0.4); transition: box-shadow 0.3s, transform 0.2s; }
+    .btn-primary:hover { box-shadow: 0 0 50px rgba(0,240,255,0.5); transform: translateY(-2px); }
+    .hero-scroll { position: relative; z-index: 1; margin-top: 60px; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: fadeUp 0.7s 0.6s ease both; }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--neon), transparent); animation: scrollAnim 1.8s ease-in-out infinite; }
+    @keyframes scrollAnim { 0%{opacity:0;transform:scaleY(0);transform-origin:top}60%{opacity:1}100%{opacity:0} }
+    .scroll-txt { font-size: 0.65rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)} }
+
+    /* SECTIONS */
+    section { padding: 90px 5vw; }
+    .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 0.7rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--neon); margin-bottom: 12px; }
+    .section-label::before { content: ''; width: 28px; height: 1px; background: var(--neon); box-shadow: 0 0 8px var(--neon); }
+    h2.section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: 2px; line-height: 1; color: var(--text); margin-bottom: 14px; }
+    h2.section-title span { color: var(--neon); }
+    .section-divider { width: 60px; height: 2px; background: linear-gradient(to right, var(--neon), transparent); margin-bottom: 48px; }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-text p { font-size: 1rem; font-weight: 300; line-height: 1.85; color: var(--muted); max-width: 500px; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .stat-card { padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); transition: border-color 0.3s; }
+    .stat-card:hover { border-color: var(--neon); }
+    .stat-num { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 2px; color: var(--neon); text-shadow: 0 0 18px rgba(0,240,255,0.4); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; margin-top: 4px; }
+    .about-visual { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 9/12; background: var(--surface); display: flex; align-items: center; justify-content: center; position: relative; }
+    .about-visual-inner { width: 100%; height: 100%; background: radial-gradient(ellipse at 30% 30%, rgba(123,47,255,0.3), transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(0,240,255,0.2), transparent 60%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .av-icon { font-size: 5rem; opacity: 0.4; }
+    .av-text { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+    .about-corner { position: absolute; bottom: 20px; right: 20px; padding: 8px 14px; background: rgba(0,240,255,0.08); border: 1px solid var(--neon); border-radius: 6px; font-size: 0.72rem; letter-spacing: 1px; color: var(--neon); }
+
+    /* PORTFOLIO */
+    #portfolio { background: var(--bg); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; max-width: 1200px; margin: 0 auto; }
+    .video-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+    .video-card:hover { transform: translateY(-5px); border-color: var(--neon); box-shadow: 0 0 30px rgba(0,240,255,0.12); }
+    .video-wrap { position: relative; width: 100%; aspect-ratio: 9/16; background: var(--surface2); overflow: hidden; }
+    .video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,10,15,0.8) 0%, transparent 50%); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+    .video-card:hover .video-overlay { opacity: 1; }
+    .play-btn { width: 52px; height: 52px; border-radius: 50%; background: rgba(0,240,255,0.15); border: 2px solid var(--neon); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .play-btn:hover { background: rgba(0,240,255,0.3); transform: scale(1.1); }
+    .play-btn svg { width: 18px; height: 18px; fill: var(--neon); margin-left: 3px; }
+    .video-info { padding: 14px 16px 18px; }
+    .video-tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 7px; }
+    .tag-anime { background: rgba(123,47,255,0.15); color: var(--neon2); border: 1px solid rgba(123,47,255,0.3); }
+    .tag-reel { background: rgba(0,240,255,0.1); color: var(--neon); border: 1px solid rgba(0,240,255,0.2); }
+    .tag-motion { background: rgba(255,62,108,0.1); color: var(--neon3); border: 1px solid rgba(255,62,108,0.2); }
+    .tag-cinematic { background: rgba(255,180,0,0.08); color: #ffc642; border: 1px solid rgba(255,180,0,0.2); }
+    .tag-experimental { background: rgba(0,240,100,0.08); color: #00f08a; border: 1px solid rgba(0,240,100,0.2); }
+    .video-info h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+    .video-info p { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    /* SKILLS */
+    #skills { background: var(--bg2); }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 900px; margin: 0 auto; }
+    .skills-col h3 { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; font-weight: 500; }
+    .skill-item { margin-bottom: 20px; }
+    .skill-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .skill-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+    .skill-pct { font-size: 0.78rem; color: var(--neon); font-weight: 600; }
+    .skill-bar { height: 3px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 99px; background: linear-gradient(to right, var(--neon2), var(--neon)); box-shadow: 0 0 10px rgba(0,240,255,0.4); animation: fillBar 1.4s ease-out both; transform-origin: left; }
+    @keyframes fillBar { from{transform:scaleX(0)}to{transform:scaleX(1)} }
+    .software-cards { display: flex; flex-direction: column; gap: 14px; }
+    .sw-card { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); transition: border-color 0.3s; }
+    .sw-card:hover { border-color: var(--neon2); }
+    .sw-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; }
+    .sw-icon.am { background: rgba(123,47,255,0.2); color: var(--neon2); }
+    .sw-icon.pr { background: rgba(0,80,255,0.2); color: #4da6ff; }
+    .sw-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .sw-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .exp-container { max-width: 800px; margin: 0 auto; border-left: 1px solid var(--border); padding-left: 40px; position: relative; }
+    .exp-dot { position: absolute; left: -7px; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--neon); border: 2px solid var(--bg); box-shadow: 0 0 12px var(--neon); }
+    .exp-card { padding: 28px 32px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .exp-date { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--neon); margin-bottom: 8px; }
+    .exp-card h3 { font-size: 1.18rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .exp-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+    /* PRICING */
+    #pricing { background: var(--bg2); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1050px; margin: 0 auto; }
+    .price-card { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 34px 26px; position: relative; transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
+    .price-card:hover { transform: translateY(-6px); }
+    .price-card.popular { border-color: var(--neon); box-shadow: 0 0 40px rgba(0,240,255,0.12), inset 0 0 40px rgba(0,240,255,0.04); background: linear-gradient(160deg, rgba(0,240,255,0.04), var(--surface)); }
+    .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); padding: 5px 18px; background: linear-gradient(135deg, var(--neon2), var(--neon)); border-radius: 99px; font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .price-tier { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .price-amount { font-family: var(--font-display); font-size: 3rem; letter-spacing: 2px; line-height: 1; margin-bottom: 6px; }
+    .price-card.popular .price-amount { color: var(--neon); text-shadow: 0 0 20px rgba(0,240,255,0.35); }
+    .price-card:not(.popular) .price-amount { color: var(--text); }
+    .price-subtitle { font-size: 0.78rem; color: var(--muted); margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .price-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.83rem; color: var(--text); line-height: 1.4; }
+    .price-features li::before { content: '✓'; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 0.62rem; color: var(--neon); margin-top: 1px; }
+    .btn-order { display: block; text-align: center; margin-top: 26px; padding: 12px; border-radius: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; transition: 0.2s; }
+    .btn-order-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-order-outline:hover { border-color: var(--neon); color: var(--neon); }
+    .btn-order-solid { background: linear-gradient(135deg, var(--neon2), var(--neon)); color: #fff; border: none; box-shadow: 0 0 24px rgba(0,240,255,0.25); }
+    .btn-order-solid:hover { box-shadow: 0 0 40px rgba(0,240,255,0.45); transform: scale(1.02); }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    .contact-inner p { font-size: 0.98rem; color: var(--muted); line-height: 1.75; margin-bottom: 36px; }
+    .contact-email { display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 0.92rem; color: var(--text); text-decoration: none; transition: border-color 0.3s, box-shadow 0.3s; margin-bottom: 28px; }
+    .contact-email:hover { border-color: var(--neon); box-shadow: var(--glow); color: var(--neon); }
+    .btn-hire { display: inline-flex; align-items: center; gap: 10px; padding: 15px 44px; background: linear-gradient(135deg, var(--neon2), var(--neon)); border-radius: 6px; font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: #fff; box-shadow: 0 0 30px rgba(123,47,255,0.4); transition: box-shadow 0.3s, transform 0.2s; }
+    .btn-hire:hover { box-shadow: 0 0 50px rgba(0,240,255,0.5); transform: translateY(-2px); }
+    .avail-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 99px; border: 1px solid rgba(0,240,100,0.3); background: rgba(0,240,100,0.06); font-size: 0.72rem; letter-spacing: 2px; color: #00f08a; text-transform: uppercase; margin-top: 22px; }
+    .avail-tag::before { content:''; width: 7px; height: 7px; border-radius: 50%; background: #00f08a; box-shadow: 0 0 8px #00f08a; animation: blink 1.8s ease-in-out infinite; }
+
+    /* FOOTER */
+    footer { padding: 26px 5vw; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; }
+    footer span { color: var(--neon); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(8,10,15,0.97); border-bottom: 1px solid var(--border); flex-direction: column; padding: 16px 24px; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid var(--border); }
+      .nav-links a { display: block; padding: 13px 0; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">AK</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-hire" href="#contact">Hire Me</a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Available for Freelance Work</div>
+  <h1 class="hero-name">ABDUL<br/><span>KABEER</span></h1>
+  <p class="hero-role">Professional Video Editor</p>
+  <div class="hero-pills">
+    <span class="pill neon">1.5 Years Experience</span>
+    <span class="pill purple">Anime Edits</span>
+    <span class="pill pink">Reels</span>
+    <span class="pill">Motion Graphics</span>
+    <span class="pill">Beat Sync</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      View My Work
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Crafting <span>Visual</span> Stories</h2>
+      <div class="section-divider"></div>
+      <p>I am <strong>Abdul Kabeer</strong>, a video editor with <strong>1.5 years of experience</strong> creating engaging reels, anime edits, and cinematic motion content. I focus on <strong>beat sync, storytelling,</strong> and smooth transitions — turning raw footage into scroll-stopping content that resonates with audiences worldwide.</p>
+      <div class="about-stats">
+        <div class="stat-card"><div class="stat-num">1.5+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Projects Completed</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Edit Specialties</div></div>
+        <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Client Satisfaction</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-inner">
+        <div class="av-icon">🎬</div>
+        <div class="av-text">Video Editor</div>
+      </div>
+      <div class="about-corner">Est. 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">My Work</div>
+    <h2 class="section-title">Selected <span>Edits</span></h2>
+    <div class="section-divider" style="margin:0 auto 48px;"></div>
+  </div>
+  <div class="portfolio-grid">
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit4.mp4" loop muted playsinline preload="metadata" id="v4"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v4',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-anime">★ Best Work · Anime Edit</span>
+        <h3>Edit 1 — Anime Edit</h3>
+        <p>High-energy anime edit with beat sync & effects</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit1.mp4" loop muted playsinline preload="metadata" id="v1"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v1',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-reel">Reel Edit · Beat Sync</span>
+        <h3>Edit 2 — Reel Edit</h3>
+        <p>Dynamic reel with tight beat sync & punchy cuts</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit2.mp4" loop muted playsinline preload="metadata" id="v2"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v2',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-motion">Motion Effects</span>
+        <h3>Edit 3 — Motion Effects Edit</h3>
+        <p>Advanced motion graphics & visual FX overlay</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit3.mp4" loop muted playsinline preload="metadata" id="v3"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v3',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-cinematic">Cinematic</span>
+        <h3>Edit 4 — Cinematic Edit</h3>
+        <p>Cinematic color grade & compelling storytelling</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit5.mp4" loop muted playsinline preload="metadata" id="v5"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v5',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-experimental">Experimental</span>
+        <h3>Edit 5 — Experimental Style</h3>
+        <p>Creative experimental style with unique transitions</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit6.mp4" loop muted playsinline preload="metadata" id="v6"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v6',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-reel">Beat Sync Reel</span>
+        <h3>Edit 6 — Beat Sync Reel</h3>
+        <p>Perfectly synced cuts to every beat drop</p>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-wrap">
+        <video src="videos/edit7.mp4" loop muted playsinline preload="metadata" id="v7"></video>
+        <div class="video-overlay"><div class="play-btn" onclick="toggleVideo('v7',this)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="video-info">
+        <span class="video-tag tag-motion">Creative Viral</span>
+        <h3>Edit 7 — Creative Viral Edit</h3>
+        <p>Viral-style edit crafted for social media impact</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Expertise</div>
+    <h2 class="section-title">Skills & <span>Tools</span></h2>
+    <div class="section-divider" style="margin:0 auto 48px;"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skills-col">
+      <h3>Editing Skills</h3>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Reel Editing</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%;animation-delay:0.1s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Anime Edits</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%;animation-delay:0.2s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Beat Sync Editing</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%;animation-delay:0.3s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Motion Graphics</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%;animation-delay:0.4s"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Transitions & Effects</span><span class="skill-pct">93%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:93%;animation-delay:0.5s"></div></div>
+      </div>
+    </div>
+    <div class="skills-col">
+      <h3>Software</h3>
+      <div class="software-cards">
+        <div class="sw-card">
+          <div class="sw-icon am">✦</div>
+          <div>
+            <div class="sw-name">Alight Motion</div>
+            <div class="sw-desc">Primary mobile editing tool · Animations & FX</div>
+          </div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-icon pr">Pr</div>
+          <div>
+            <div class="sw-name">Adobe Premiere Pro</div>
+            <div class="sw-desc">Professional desktop editing · Color grading</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--bg);">
+  <div style="max-width:800px;margin:0 auto;">
+    <div class="section-label">Timeline</div>
+    <h2 class="section-title">My <span>Journey</span></h2>
+    <div class="section-divider"></div>
+    <div class="exp-container">
+      <div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-date">2023 – Present · 1.5 Years</div>
+        <h3>Freelance Video Editor</h3>
+        <p>1.5 years of professional video editing experience, working on social media content, reels, and anime-style edits. Specialized in high-energy beat sync, smooth transitions, and visually compelling motion graphics for clients across various platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--bg2);">
+  <div style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Packages</div>
+    <h2 class="section-title">Simple <span>Pricing</span></h2>
+    <div class="section-divider" style="margin:0 auto 48px;"></div>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Basic Package</div>
+      <div class="price-amount">$20</div>
+      <div class="price-subtitle">Perfect for simple reels & quick edits</div>
+      <ul class="price-features">
+        <li>Simple reel editing</li>
+        <li>Basic cuts & transitions</li>
+        <li>Beat sync (light)</li>
+        <li>1 revision included</li>
+        <li>Delivery in 2–3 days</li>
+      </ul>
+      <a href="mailto:abdulkabeer51661@gmail.com?subject=Basic Package Order" class="btn-order btn-order-outline">Order Now</a>
+    </div>
+    <div class="price-card popular">
+      <div class="popular-badge">⚡ Most Popular</div>
+      <div class="price-tier">Advanced Package</div>
+      <div class="price-amount">$40</div>
+      <div class="price-subtitle">Professional quality for serious creators</div>
+      <ul class="price-features">
+        <li>Professional reel editing</li>
+        <li>Smooth transitions + effects</li>
+        <li>Beat sync (advanced)</li>
+        <li>Color grading included</li>
+        <li>2 revisions included</li>
+        <li>Priority delivery (1–2 days)</li>
+      </ul>
+      <a href="mailto:abdulkabeer51661@gmail.com?subject=Advanced Package Order" class="btn-order btn-order-solid">Order Now</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Premium Package</div>
+      <div class="price-amount">$60</div>
+      <div class="price-subtitle">Cinematic & viral-level edits</div>
+      <ul class="price-features">
+        <li>High-end cinematic editing</li>
+        <li>Advanced motion graphics</li>
+        <li>Anime / viral style edits</li>
+        <li>Strong storytelling flow</li>
+        <li>Unlimited revisions (fair use)</li>
+        <li>Fast delivery (24–48 hours)</li>
+      </ul>
+      <a href="mailto:abdulkabeer51661@gmail.com?subject=Premium Package Order" class="btn-order btn-order-outline">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;">Get In Touch</div>
+    <h2 class="section-title">Let's <span>Create</span></h2>
+    <div class="section-divider" style="margin:0 auto 28px;"></div>
+    <p>Ready to take your content to the next level? I'm available for freelance video editing work — reels, anime edits, cinematic cuts, and more. Let's build something great together.</p>
+    <div>
+      <a href="mailto:abdulkabeer51661@gmail.com" class="contact-email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        abdulkabeer51661@gmail.com
+      </a>
+    </div>
+    <div>
+      <a href="mailto:abdulkabeer51661@gmail.com?subject=Hire Me — Video Editing Work" class="btn-hire">💼 Hire Me / Contact</a>
+    </div>
+    <div>
+      <span class="avail-tag">Available for Freelance Video Editing Work</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>© <span>Abdul Kabeer</span> – Video Editor Portfolio · Crafted with 🎬 passion</footer>
+
+<script>
+  function toggleVideo(id, btn) {
+    const video = document.getElementById(id);
+    const path = btn.querySelector('path');
+    if (video.paused) {
+      document.querySelectorAll('video').forEach(v => {
+        if (v.id !== id) {
+          v.pause();
+          const p = v.closest('.video-wrap').querySelector('.play-btn path');
+          if (p) p.setAttribute('d', 'M8 5v14l11-7z');
+        }
+      });
+      video.play();
+      path.setAttribute('d', 'M6 4h4v16H6zm8 0h4v16h-4z');
+    } else {
+      video.pause();
+      path.setAttribute('d', 'M8 5v14l11-7z');
+    }
+  }
+
+  document.querySelectorAll('.video-card').forEach(card => {
+    const video = card.querySelector('video');
+    card.addEventListener('mouseenter', () => { if (video.paused) video.play(); });
+    card.addEventListener('mouseleave', () => {
+      const p = card.querySelector('.play-btn path');
+      if (p && p.getAttribute('d') === 'M8 5v14l11-7z') { video.pause(); video.currentTime = 0; }
+    });
+  });
+
+  const bars = document.querySelectorAll('.skill-fill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+  }, { threshold: 0.3 });
+  bars.forEach(b => { b.style.animationPlayState = 'paused'; obs.observe(b); });
+</script>
+</body>
+</html>
